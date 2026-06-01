@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@types/jquery": "^3.5.32",
-    "sass": "^1.90.0",
+    "sass": "^1.100.0",
     "typescript": "^5.9.3"
   }
 }

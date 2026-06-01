@@ -355,8 +355,8 @@
 :root .box-skills {
   display: flex;
   flex-direction: column;
-  margin: 0 20% 0 20%;
   font-size: 35px;
+  align-items: center;
   text-align: center;
   z-index: 0;
 }
@@ -375,6 +375,7 @@
   position: relative;
   display: flex;
   justify-content: space-around;
+  width: min(1000px, 80dvw);
   padding: 25px;
   flex-wrap: wrap;
   gap: 50px;
