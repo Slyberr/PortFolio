@@ -1,5 +1,4 @@
-"use strict";
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', () => {
     headerGestion();
     containerPresentation();
     programsCardsPresentation();
@@ -9,8 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
 function headerGestion() {
     //Cliquer sur une section de l'entête
     $('li ').on('click', function () {
-        var _a;
-        var sectionName = (_a = $(this).find('a').attr('href')) !== null && _a !== void 0 ? _a : "";
+        let sectionName = $(this).find('a').attr('href') ?? "";
         if (sectionName) {
             showAndLogicPanel(sectionName);
         }
@@ -23,7 +21,7 @@ function headerGestion() {
 //Gestion du container d'accueil (dynamique du nom, de l'image..)
 function containerPresentation() {
     $('#slogan-portfolio').on('mouseenter', function () {
-        $(this).html('Un portfolio fait main de A à Z. <i><u class="textadded"onhover="color:blue">En savoir plus</u></i>');
+        $(this).html('Un portfolio fait main de A à Z. <i><u class="textadded" style="cursor:pointer" onhover="color:blue">En savoir plus</u></i>');
         $('.textadded').on('click', function () {
             window.alert('Technologies : HTML5/CSS3/TypeScript/SCSS et node.js pour gérer TS et SCSS.\n\nCe portfolio a été réalisé avec Jquery comme unique bibliothèque pour simplifier la manipulation du DOM.\n\n "slideUp()" et "slideDown()"  de cette dernière sont les seules fonctions utilisées dans un but esthétique.');
         });
@@ -41,16 +39,14 @@ function containerPresentation() {
 //Gestion des conteneurs des images avec les langages, les frameworks et outils.
 function programsCardsPresentation() {
     $('.program-card').on('mouseenter', function () {
-        var _a;
-        var textToShow = (_a = $(this).find('img').attr('texttoshow')) !== null && _a !== void 0 ? _a : "";
-        var parent = $(this).closest('.box-skills').find('p');
-        $(this).closest('.box-skills').find('p').text("".concat(parent === null || parent === void 0 ? void 0 : parent.text(), " = ").concat(textToShow));
+        let textToShow = $(this).find('img').attr('texttoshow') ?? "";
+        let parent = $(this).closest('.box-skills').find('p');
+        $(this).closest('.box-skills').find('p').text(`${parent?.text()} = ${textToShow}`);
     });
     $('.program-card').on('mouseleave', function () {
-        var _a;
-        var parent = $(this).closest('.box-skills').find('p');
-        var text = (_a = parent.text()) !== null && _a !== void 0 ? _a : '';
-        var newtext = text.match(/^[^=]+/);
+        let parent = $(this).closest('.box-skills').find('p');
+        let text = parent.text() ?? '';
+        let newtext = text.match(/^[^=]+/);
         if (newtext != null) {
             $(this).closest('.box-skills').find('p').text(newtext[0]);
         }
@@ -96,12 +92,18 @@ function isBrightTheme() {
 ;
 //Gestion de l'affichage du panel avec le texte dédié.
 function showAndLogicPanel(currentID) {
-    var body = $('body');
+    const body = $('body');
     //récupération du template à cloner
-    var templateElement = $(currentID).find('.section-to-show')[0];
-    var overlay = $("\n        <div class='overlay'> \n            <div class='temp-panel'>\n                <img id='image-retour' src='assets/img/icon_site/whiteCross.svg'>\n                <div class='content-section'></div>\n            </div>\n        </div>");
+    const templateElement = $(currentID).find('.section-to-show')[0];
+    const overlay = $(`
+        <div class='overlay'> 
+            <div class='temp-panel'>
+                <img id='image-retour' style='cursor:pointer' src='assets/img/icon_site/whiteCross.svg'>
+                <div class='content-section'></div>
+            </div>
+        </div>`);
     if (templateElement && templateElement.content) {
-        var clone = templateElement.content.cloneNode(true);
+        const clone = templateElement.content.cloneNode(true);
         overlay.find('.content-section').append(clone);
     }
     //ajout du panel à la page et blocage du scoll du body
@@ -130,7 +132,7 @@ function collapsePanel(body, overlay) {
             overlay.remove();
         });
         //Pour éviter que le texte du panel se décale un peu en disparaissant.
-        setTimeout(function () {
+        setTimeout(() => {
             body.css({
                 'overflow': 'auto'
             });
@@ -153,7 +155,7 @@ function collapsePanel(body, overlay) {
 //Pas forcément convaincu du résultat de l'animation, à voir si je garde.
 function arrowDiscoverOrHide(overlay) {
     overlay.find('.container-title-img').on('click', function () {
-        var contentToShow = $(this).next('.text-section-to-show');
+        let contentToShow = $(this).next('.text-section-to-show');
         if (contentToShow.css('display') === 'none') {
             //Je n'ai pas fait slideDown() et slideUp() à la main, c'est trop long et sans doute moins performant.
             contentToShow.slideDown(600);
@@ -184,7 +186,7 @@ function arrowDiscoverOrHide(overlay) {
 }
 function buttonSectionClose(overlay) {
     overlay.find('.close-section').on('click', function () {
-        var contentToShow = $(this).parent();
+        let contentToShow = $(this).parent();
         contentToShow.slideUp(600);
     });
 }

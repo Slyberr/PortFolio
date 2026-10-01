@@ -19,8 +19,7 @@
     "compile": "npx tsc   && sass  --watch ./src/css/style.scss:./assets/css/style.css "
   },
   "devDependencies": {
-    "@types/jquery": "^3.5.32",
-    "sass": "^1.100.0",
+    "@types/jquery": "^3.5.34",
     "typescript": "^5.9.3"
   }
 }
